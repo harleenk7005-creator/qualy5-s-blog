@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Is Your Business Ready for the AI Revolution? | Qualy5 Business Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --brand-blue-dark: #032542;
+      --brand-blue: #00a3ff;
+      --text-main: #1f2933;
+      --bg-light: #f5f7fb;
+      --card-bg: #ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text-main);
+      background:#ffffff;
+      line-height:1.6;
+    }
+    a{color:var(--brand-blue);text-decoration:none}
+    .page{
+      max-width:900px;
+      margin:0 auto 64px auto;
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+    }
+    .hero-header{
+      position:relative;
+      background:radial-gradient(circle at top left,#084a7a 0,var(--brand-blue-dark) 55%,#020b18 100%);
+      color:#e5f4ff;
+      padding:32px 40px 56px;
+      overflow:hidden;
+    }
+    .hero-header::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 10% 20%,rgba(255,255,255,.05) 0,transparent 45%),
+        radial-gradient(circle at 80% 0,rgba(255,255,255,.06) 0,transparent 50%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero-inner{position:relative;z-index:1}
+    .hero-top-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:40px;
+    }
+    .hero-logo-wrap{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      position:relative;
+    }
+    .hero-logo{
+      height:46px;
+      filter:
+        brightness(1.35)
+        contrast(0.9)
+        saturate(1.1)
+        drop-shadow(0 0 22px rgba(0,174,255,.35));
+      mix-blend-mode:screen;
+      opacity:.82;
+    }
+    .hero-logo-glow{
+      position:absolute;
+      inset:-18px -32px -18px -10px;
+      background:radial-gradient(circle at 30% 50%,rgba(0,185,255,.5) 0,transparent 55%);
+      opacity:.4;
+      pointer-events:none;
+      mix-blend-mode:screen;
+    }
+    .hero-meta{
+      text-align:right;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:rgba(229,244,255,.78);
+    }
+    .hero-kicker{
+      font-size:11px;
+      margin-bottom:12px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:rgba(180,218,255,.9);
+    }
+    .hero-title{
+      font-size:34px;
+      line-height:1.15;
+      color:#e9f7ff;
+      margin-bottom:10px;
+    }
+    .hero-subtitle{
+      max-width:560px;
+      font-size:15px;
+      color:rgba(220,238,255,.92);
+      margin-bottom:28px;
+    }
+    .hero-data-row{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:16px;
+      max-width:560px;
+      margin-bottom:30px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      color:rgba(194,225,255,.9);
+    }
+    .hero-data-label{font-weight:500;margin-bottom:4px}
+    .hero-data-value{
+      display:block;
+      font-weight:600;
+      color:#fff;
+      text-transform:none;
+      letter-spacing:0;
+      font-size:13px;
+    }
+    .hero-numbers{
+      margin-top:12px;
+      padding-top:18px;
+      border-top:1px solid rgba(147,197,253,.25);
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:16px;
+    }
+    .metric-card{
+      background:radial-gradient(circle at top,rgba(15,118,178,.48) 0,rgba(3,37,66,.3) 55%,rgba(2,19,36,.9) 100%);
+      border-radius:14px;
+      padding:16px 14px;
+      border:1px solid rgba(125,211,252,.35);
+      box-shadow:0 12px 30px rgba(15,23,42,.55),0 0 0 1px rgba(59,130,246,.25) inset;
+    }
+    .metric-value{font-size:26px;font-weight:700;margin-bottom:4px;color:#f9fbff}
+    .metric-caption{font-size:11px;color:rgba(226,232,240,.9)}
+    .content{
+      background:var(--bg-light);
+      padding:40px 40px 48px;
+    }
+    .intro-card{
+      background:var(--card-bg);
+      border-radius:14px;
+      padding:22px 24px;
+      box-shadow:0 10px 28px rgba(15,23,42,.07);
+      border:1px solid #e5e7eb;
+      margin-bottom:28px;
+      font-size:15px;
+    }
+    .section-label{
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:12px;
+      font-weight:600;
+      color:var(--brand-blue-dark);
+      margin-bottom:10px;
+    }
+    .section-number{
+      font-size:24px;
+      font-weight:700;
+      color:rgba(15,23,42,.15);
+      margin-bottom:4px;
+    }
+    .section-title{
+      font-size:20px;
+      font-weight:650;
+      margin-bottom:10px;
+    }
+    .section{
+      background:var(--card-bg);
+      border-radius:14px;
+      padding:24px 24px 22px;
+      margin-bottom:22px;
+      border:1px solid #e5e7eb;
+      box-shadow:0 8px 22px rgba(15,23,42,.05);
+    }
+    .section p{font-size:15px;color:var(--text-main);margin-bottom:12px}
+    .key-takeaway{
+      background:#eff6ff;
+      border-radius:10px;
+      padding:14px 16px;
+      margin-top:10px;
+      border-left:3px solid var(--brand-blue);
+      font-size:14px;
+    }
+    .pull-quote{
+      margin-top:18px;
+      padding:18px 20px;
+      font-style:italic;
+      font-size:15px;
+      color:#0f172a;
+      border-radius:10px;
+      background:linear-gradient(90deg,#eff6ff 0,#e0f2fe 100%);
+      border:1px solid #bfdbfe;
+    }
+    .offer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+      margin:18px 0 8px;
+    }
+    .offer-pill{
+      background:#0b1220;
+      color:#e5e7eb;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      border:1px solid rgba(148,163,184,.8);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .cta-section{
+      background:#020617;
+      color:#e5e7eb;
+      padding:32px 40px 36px;
+      text-align:center;
+    }
+    .cta-logo{
+      height:40px;
+      margin-bottom:10px;
+      filter:brightness(1.3) contrast(.95) drop-shadow(0 0 18px rgba(56,189,248,.5));
+      opacity:.88;
+      mix-blend-mode:screen;
+    }
+    .cta-title{font-size:22px;margin-bottom:10px}
+    .cta-text{font-size:14px;color:#cbd5f5;margin-bottom:18px}
+    .cta-button{
+      display:inline-block;
+      padding:10px 20px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#0ea5e9,#22c55e);
+      color:#0b1120;
+      font-weight:600;
+      font-size:14px;
+      box-shadow:0 12px 24px rgba(8,47,73,.7);
+    }
+    .footer-strip{
+      background:#020617;
+      color:#64748b;
+      text-align:center;
+      padding:10px 16px;
+      font-size:11px;
+    }
+    @media(max-width:640px){
+      .hero-header{padding:24px 20px 40px}
+      .content,.cta-section{padding-inline:20px}
+      .hero-title{font-size:26px}
+      .hero-top-row{flex-direction:column;align-items:flex-start;gap:14px}
+      .hero-meta{text-align:left}
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero-header">
+      <div class="hero-inner">
+        <div class="hero-top-row">
+          <div class="hero-logo-wrap">
+            <span class="hero-logo-glow" aria-hidden="true"></span>
+            <img src="logo.png" alt="Qualy5 Business Solutions" class="hero-logo" />
+          </div>
+          <div class="hero-meta">
+            <div>Insights · March 2026 · Vol. 1</div>
+          </div>
+        </div>
+
+        <div class="hero-kicker">
+          Trending in 2026 · Digital Marketing · Artificial Intelligence
+        </div>
+        <h1 class="hero-title">Is Your Business Ready for the AI Revolution?</h1>
+        <p class="hero-subtitle">
+          AI is reshaping how every business markets itself, finds customers, and grows. Here is what is actually
+          happening in 2026 — and what you need to do about it.
+        </p>
+
+        <div class="hero-data-row">
+          <div>
+            <div class="hero-data-label">Published by</div>
+            <span class="hero-data-value">Qualy5 Business Solutions</span>
+          </div>
+          <div>
+            <div class="hero-data-label">Category</div>
+            <span class="hero-data-value">Digital Marketing &amp; AI</span>
+          </div>
+          <div>
+            <div class="hero-data-label">Read time</div>
+            <span class="hero-data-value">6 – 7 minutes</span>
+          </div>
+          <div>
+            <div class="hero-data-label">Date</div>
+            <span class="hero-data-value">March 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-numbers">
+          <div class="metric-card">
+            <div class="metric-value">75%</div>
+            <div class="metric-caption">of consumers prefer personalised experiences</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">3×</div>
+            <div class="metric-caption">more leads from AI‑optimised content</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">60%</div>
+            <div class="metric-caption">of businesses plan to automate in 2026</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">#1</div>
+            <div class="metric-caption">AI is the top business priority globally</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="intro-card">
+        <p>
+          Let us be straight with you: the businesses winning right now are not the biggest — they are the smartest.
+          In 2026, Artificial Intelligence is not some distant technology for Fortune 500 companies. It is being used
+          every single day by small businesses just like yours to rank higher on Google, reach more customers,
+          automate tedious tasks, and grow faster than ever before. The question is no longer whether AI will affect
+          your business — it already is. The question is whether you are using it to your advantage, or watching your
+          competitors do so.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-number">01</div>
+        <div class="section-label">AI‑powered search</div>
+        <h2 class="section-title">
+          Your Customers Are Searching Differently — And Most Businesses Have No Idea
+        </h2>
+        <p>
+          A growing number of your potential customers are no longer typing into Google and clicking links. They are
+          asking AI tools — Google’s AI Overviews, ChatGPT, Perplexity — and getting answers directly. If your
+          business is not showing up in those answers, you are invisible to them.
+        </p>
+        <p>
+          This is not the future. It is happening right now. And businesses that have updated their digital strategy for
+          this new reality are already pulling ahead. The good news? It is absolutely fixable — but only if you act.
+        </p>
+        <div class="key-takeaway">
+          <strong>Key takeaway:</strong>
+          Qualy5’s SEO and digital marketing team builds content strategies designed for both traditional search and
+          AI‑powered discovery — so your business gets found wherever your customers are actually looking.
+        </div>
+        <div class="pull-quote">
+          “If your business is not visible on AI‑powered search in 2026, you are handing customers directly to your
+          competitors.”
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-number">02</div>
+        <div class="section-label">Personalisation</div>
+        <h2 class="section-title">
+          Generic Marketing Is Dead. Your Customers Expect You to Know Them.
+        </h2>
+        <p>
+          Think about the last time you actually engaged with a generic mass‑market ad. You probably scrolled straight
+          past it. Your customers are doing the same thing to businesses that have not personalised their marketing.
+          In 2026, three out of four consumers say they are more likely to buy from a brand that delivers relevant,
+          personalised experiences.
+        </p>
+        <p>
+          The businesses that are growing fastest are the ones using customer data intelligently — sending the right
+          message, to the right person, at the right time. And thanks to AI, this is no longer just for big brands with
+          massive budgets.
+        </p>
+        <div class="key-takeaway">
+          <strong>Key takeaway:</strong>
+          Qualy5’s digital marketing services include email campaigns, lead generation, and geo‑targeted data
+          strategies that put the right message in front of exactly the right audience — without the enterprise price tag.
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-number">03</div>
+        <div class="section-label">Content &amp; video</div>
+        <h2 class="section-title">
+          The Businesses Getting Attention Are Showing Up Consistently — Are You?
+        </h2>
+        <p>
+          Short‑form video is still the highest‑performing content format across every major platform in 2026. But it is
+          not just about social media likes. Google and AI search tools are now factoring in content consistency and
+          video engagement when deciding which businesses to recommend. Your content strategy is your SEO strategy.
+        </p>
+        <p>
+          You do not need a production studio or a big team. You need a plan, consistency, and content that genuinely
+          helps your audience. Businesses publishing two to three pieces of quality content per week are dramatically
+          outperforming those that post sporadically.
+        </p>
+        <div class="key-takeaway">
+          <strong>Key takeaway:</strong>
+          From blog content like this one to social media strategy and webinar hosting, Qualy5 builds content systems
+          that keep your business visible, credible, and consistently in front of the people who matter.
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-number">04</div>
+        <div class="section-label">Smart automation with Robonito</div>
+        <h2 class="section-title">
+          Your Team Shouldn’t Be Doing Tasks a Machine Can Do Better
+        </h2>
+        <p>
+          One of the biggest drains on any small or medium business is the sheer volume of manual, repetitive work
+          that consumes hours every week — data entry, follow‑up emails, scheduling, reporting. Every hour your team
+          spends on these tasks is an hour not spent on growing your business.
+        </p>
+        <p>
+          Qualy5 deploys Robonito — an advanced AI automation platform — to eliminate this problem. Robonito
+          integrates seamlessly with your existing systems and automates the workflows that are slowing you down.
+          The result is a leaner, faster, more productive operation — without needing to hire more staff. It scales with
+          you, adapts to your needs, and delivers consistent, reliable performance from day one.
+        </p>
+        <div class="key-takeaway">
+          <strong>Key takeaway:</strong>
+          Whether it is automating your customer follow‑up process, streamlining your data management, or
+          integrating your tools into one smooth workflow — Qualy5’s Robonito implementation service identifies
+          exactly where automation will have the biggest impact on your business.
+        </div>
+        <div class="pull-quote">
+          “Every hour your team spends on manual tasks is an hour your competitors are spending on growth. Robonito gives
+          that time back.”
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-number">05</div>
+        <div class="section-label">Digital infrastructure</div>
+        <h2 class="section-title">
+          If Your Website and Software Are Outdated, Everything Else Is Fighting Uphill
+        </h2>
+        <p>
+          No amount of great marketing will save a slow, outdated website. In 2026, your website is the foundation
+          every other part of your digital presence is built on. AI tools, Google, your social media ads — they all link
+          back to it. If it is slow, hard to navigate, or not optimised for mobile, you are losing customers before they
+          even have a chance to read your pitch.
+        </p>
+        <p>
+          The same applies to your internal software. Businesses running on outdated or generic systems are slower,
+          less efficient, and less able to deliver great customer experiences than those running on software built
+          specifically for how they work.
+        </p>
+        <div class="key-takeaway">
+          <strong>Key takeaway:</strong>
+          Qualy5 designs, builds, and maintains high‑performance websites and custom software solutions tailored to
+          exactly how your business operates. We handle the technology so you can focus entirely on running and
+          growing your business.
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Everything Qualy5 Offers Your Business</h2>
+        <div class="offer-grid">
+          <span class="offer-pill">Website design, development &amp; maintenance</span>
+          <span class="offer-pill">Custom software development</span>
+          <span class="offer-pill">Staffing services &amp; staff augmentation</span>
+          <span class="offer-pill">Engineering services</span>
+          <span class="offer-pill">Odoo ERP solutions</span>
+          <span class="offer-pill">Robonito AI automation</span>
+          <span class="offer-pill">SEO &amp; digital marketing services</span>
+          <span class="offer-pill">Email campaign services</span>
+          <span class="offer-pill">Digital marketing services</span>
+          <span class="offer-pill">Data management services</span>
+          <span class="offer-pill">Webinar &amp; event registration</span>
+          <span class="offer-pill">Round table conference hosting</span>
+          <span class="offer-pill">Appointment setting services</span>
+          <span class="offer-pill">Lead generation &amp; email lists</span>
+          <span class="offer-pill">Geo‑targeted data services</span>
+        </div>
+
+        <h3 class="section-title" style="margin-top:16px;">So — What Are You Waiting For?</h3>
+        <p>
+          The businesses that will dominate their industries over the next five years are making decisions right now.
+          They are updating their websites, investing in smart content, automating their operations with tools like
+          Robonito, and partnering with experts who understand how to grow in the age of AI.
+        </p>
+        <p>
+          The gap between businesses that embrace digital transformation and those that delay it is growing every
+          single month. But you do not have to figure it out alone. That is exactly what Qualy5 is here for.
+        </p>
+      </section>
+    </main>
+
+    <section class="cta-section">
+      <img src="logo.png" alt="Qualy5 Business Solutions" class="cta-logo" />
+      <h2 class="cta-title">Ready to Grow Your Business with Qualy5?</h2>
+      <p class="cta-text">
+        Let us have a conversation about where your business is right now and where you want it to be.
+        Our team is ready to build a strategy around you.
+      </p>
+      <a href="https://www.qualy5.com.au" class="cta-button">Visit qualy5.com.au</a>
+    </section>
+
+    <footer class="footer-strip">
+      Qualy5 Business Solutions · qualy5.com.au · 2026 · All rights reserved.
+    </footer>
+  </article>
+</body>
+</html>
